@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contacto — NEXUS WEB LAB</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        /* COLORES GENERALES */
+
+        body{
+            background-color: #f8f5f0;
+        }
+
+        .bg-primary{
+            background-color: #8b6f47 !important;
+        }
+
+        .text-primary{
+            color: #7ab8d6 !important;
+        }
+
+        .btn-primary{
+            background-color: #7ab8d6;
+            border-color: #7ab8d6;
+        }
+
+        .btn-primary:hover{
+            background-color: #63a7c7;
+            border-color: #63a7c7;
+        }
+
+        .form-control:focus,
+        .form-select:focus{
+            border-color: #7ab8d6;
+            box-shadow: 0 0 0 0.2rem rgba(122,184,214,.25);
+        }
+
+        footer{
+            background-color: #6b5337 !important;
+        }
+
+        .card{
+            border-radius: 15px;
+        }
+
+        /* CHATBOT */
+
+        .chatbot-container{
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        .chatbot-btn{
+            width: 65px;
+            height: 65px;
+            border: none;
+            border-radius: 50%;
+            background: #7ab8d6;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .chat-window{
+            width: 320px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            display: none;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .chat-header{
+            background: #8b6f47;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+        }
+
+        .chat-body{
+            height: 320px;
+            overflow-y: auto;
+            padding: 15px;
+            background: #f8f5f0;
+        }
+
+        .bot-message,
+        .user-message{
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            max-width: 85%;
+        }
+
+        .bot-message{
+            background: #dff3ff;
+        }
+
+        .user-message{
+            background: #d8c3a5;
+            margin-left: auto;
+        }
+
+        .chat-footer{
+            display: flex;
+            border-top: 1px solid #ddd;
+        }
+
+        .chat-footer input{
+            flex: 1;
+            border: none;
+            padding: 10px;
+            outline: none;
+        }
+
+        .chat-footer button{
+            border: none;
+            background: #7ab8d6;
+            color: white;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="index.html">
+            NEXUS WEB LAG
+        </a>
+
+        <button class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#menu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        Inicio
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="catalogo.html">
+                        Paquetes
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="contacto.html">
+                        Contacto
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- CONTACTO -->
+
+<section class="container py-5">
+
+    <div class="row g-5">
+
+        <!-- FORMULARIO -->
+
+        <div class="col-lg-6">
+
+            <h1 class="h2">
+                Solicita tu cotización
+            </h1>
+
+            <p class="text-muted">
+                Cuéntanos sobre tu negocio y el paquete que te interesa.
+                Te respondemos a la brevedad.
+            </p>
+
+            <form id="formulario" class="mt-4">
+
+                <div class="mb-3">
+
+                    <label for="nombre" class="form-label">
+                        Nombre
+                    </label>
+
+                    <input type="text"
+                    id="nombre"
+                    class="form-control"
+                    placeholder="Tu nombre"
+                    required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label for="correo" class="form-label">
+                        Correo
+                    </label>
+
+                    <input type="email"
+                    id="correo"
+                    class="form-control"
+                    placeholder="tu@correo.com"
+                    required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label for="paquete" class="form-label">
+                        Paquete de interés
+                    </label>
+
+                    <select id="paquete" class="form-select">
+
+                        <option value="">
+                            Selecciona un paquete
+                        </option>
+
+                        <option value="basico">
+                            Básico
+                        </option>
+
+                        <option value="normal">
+                            Normal
+                        </option>
+
+                        <option value="premium">
+                            Premium
+                        </option>
+
+                        <option value="otro">
+                            Aún no lo sé / personalizado
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label for="mensaje-texto" class="form-label">
+                        Mensaje (opcional)
+                    </label>
+
+                    <textarea id="mensaje-texto"
+                    class="form-control"
+                    rows="3"
+                    placeholder="Describe tu negocio o lo que necesitas"></textarea>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Enviar solicitud
+                </button>
+
+            </form>
+
+            <p id="mensaje" class="mt-3 fw-semibold"></p>
+
+        </div>
+
+        <!-- DATOS CONTACTO -->
+
+        <div class="col-lg-6">
+
+            <div class="card border-0 shadow-sm p-4 h-100">
+
+                <h2 class="h5">
+                    Datos de contacto
+                </h2>
+
+                <ul class="list-unstyled mt-3">
+
+                    <li class="mb-3">
+
+                        <i class="bi bi-telephone text-primary me-2"></i>
+
+                        <strong>Teléfono:</strong>
+                        5619028805
+
+                    </li>
+
+                    <li class="mb-3">
+
+                        <i class="bi bi-envelope text-primary me-2"></i>
+
+                        <strong>Correo:</strong>
+                        contacto@nexusweb-lag.com
+
+                    </li>
+
+                    <li class="mb-3">
+
+                        <i class="bi bi-geo-alt text-primary me-2"></i>
+
+                        <strong>Dirección:</strong>
+                        Av. Puebla Manzana 001,
+                        Coaxusco Los Reyes,
+                        56400 La Paz, Méx.
+
+                    </li>
+
+                    <li>
+
+                        <i class="bi bi-clock text-primary me-2"></i>
+
+                        <strong>Horario:</strong>
+                        Lun–Vie, 9:00 – 18:00
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CHATBOT -->
+
+<div class="chatbot-container">
+
+    <!-- BOTÓN -->
+
+    <button class="chatbot-btn" onclick="toggleChat()">
+        <i class="bi bi-chat-dots-fill"></i>
+    </button>
+
+    <!-- VENTANA -->
+
+    <div class="chat-window" id="chatWindow">
+
+        <div class="chat-header">
+            NexusBot 🤖
+        </div>
+
+        <div class="chat-body" id="chatBody">
+
+            <div class="bot-message">
+
+                ¡Hola! 👋<br><br>
+
+                Soy NexusBot.<br>
+
+                Puedo ayudarte con dudas sobre:
+
+                <br><br>
+
+                ✔ Paquete Básico<br>
+                ✔ Paquete Normal<br>
+                ✔ Paquete Premium<br>
+                ✔ Precios<br>
+                ✔ Contacto
+
+            </div>
+
+        </div>
+
+        <div class="chat-footer">
+
+            <input type="text"
+            id="userInput"
+            placeholder="Escribe tu pregunta...">
+
+            <button onclick="sendMessage()">
+                Enviar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer class="text-white text-center p-3">
+
+    <p class="mb-0">
+        © 2026 NEXUS WEB LAG
+    </p>
+
+</footer>
+
+<!-- SCRIPTS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+/* MENSAJE FORMULARIO */
+
+document.getElementById("formulario")
+.addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    document.getElementById("mensaje").innerHTML =
+    "✅ Tu solicitud fue enviada correctamente.";
+
+});
+
+/* ABRIR CHAT */
+
+function toggleChat(){
+
+    const chat = document.getElementById("chatWindow");
+
+    if(chat.style.display === "block"){
+
+        chat.style.display = "none";
+
+    }else{
+
+        chat.style.display = "block";
+    }
+}
+
+/* ENVIAR MENSAJE */
+
+function sendMessage(){
+
+    let input = document.getElementById("userInput");
+
+    let message = input.value;
+
+    if(message.trim() === ""){
+        return;
+    }
+
+    let lowerMessage = message.toLowerCase();
+
+    let chatBody = document.getElementById("chatBody");
+
+    /* MENSAJE USUARIO */
+
+    chatBody.innerHTML += `
+        <div class="user-message">
+            ${message}
+        </div>
+    `;
+
+    let response = "";
+
+    /* RESPUESTAS BOT */
+
+    if(lowerMessage.includes("basico")){
+
+        response = `
+        📦 Paquete Básico<br><br>
+
+        ✔ Página sencilla<br>
+        ✔ Diseño responsive<br>
+        ✔ Información básica<br><br>
+
+        💲 Desde $4,500 MXN
+        `;
+
+    }else if(lowerMessage.includes("normal")){
+
+        response = `
+        🚀 Paquete Normal<br><br>
+
+        ✔ Más secciones<br>
+        ✔ Diseño profesional<br>
+        ✔ Mejor presencia digital<br><br>
+
+        💲 Desde $8,500 MXN
+        `;
+
+    }else if(lowerMessage.includes("premium")){
+
+        response = `
+        👑 Paquete Premium<br><br>
+
+        ✔ Página avanzada<br>
+        ✔ Soporte prioritario<br>
+        ✔ Herramientas completas<br><br>
+
+        💲 Desde $15,000 MXN
+        `;
+
+    }else if(lowerMessage.includes("precio")){
+
+        response = `
+        💰 Los paquetes van desde
+        $4,500 MXN hasta $15,000 MXN.
+        `;
+
+    }else if(lowerMessage.includes("contacto")){
+
+        response = `
+        📞 Puedes llamarnos al:
+        5619028805
+        `;
+
+    }else{
+
+        response = `
+        🤖 Lo siento.<br><br>
+
+        Solo puedo responder dudas sobre:
+        paquetes, precios y contacto.
+        `;
+    }
+
+    /* RESPUESTA BOT */
+
+    setTimeout(() => {
+
+        chatBody.innerHTML += `
+            <div class="bot-message">
+                ${response}
+            </div>
+        `;
+
+        chatBody.scrollTop =
+        chatBody.scrollHeight;
+
+    }, 500);
+
+    input.value = "";
+}
+
+</script>
+
+</body>
+</html>
